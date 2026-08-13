@@ -9,12 +9,9 @@ import {
   Row,
   Schema,
   Meta,
-  Line,
 } from "@once-ui-system/core";
-import { home, about, person, baseURL, routes } from "@/resources";
-import { Mailchimp } from "@/components";
-import { Projects } from "@/components/work/Projects";
-import { Posts } from "@/components/blog/Posts";
+
+import { home, about, person, baseURL } from "@/resources";
 
 export async function generateMetadata() {
   return Meta.generate({
@@ -28,7 +25,12 @@ export async function generateMetadata() {
 
 export default function Home() {
   return (
-    <Column maxWidth="m" gap="xl" paddingY="12" horizontal="center">
+    <Column
+      maxWidth="m"
+      gap="xl"
+      paddingY="12"
+      horizontal="center"
+    >
       <Schema
         as="webPage"
         baseURL={baseURL}
@@ -42,89 +44,137 @@ export default function Home() {
           image: `${baseURL}${person.avatar}`,
         }}
       />
-      <Column fillWidth horizontal="center" gap="m">
-        <Column maxWidth="s" horizontal="center" align="center">
-          {home.featured.display && (
-            <RevealFx
-              fillWidth
-              horizontal="center"
-              paddingTop="16"
-              paddingBottom="32"
-              paddingLeft="12"
-            >
-              <Badge
-                background="brand-alpha-weak"
-                paddingX="12"
-                paddingY="4"
-                onBackground="neutral-strong"
-                textVariant="label-default-s"
-                arrow={false}
-                href={home.featured.href}
-              >
-                <Row paddingY="2">{home.featured.title}</Row>
-              </Badge>
-            </RevealFx>
-          )}
-          <RevealFx translateY="4" fillWidth horizontal="center" paddingBottom="16">
-            <Heading wrap="balance" variant="display-strong-l">
-              {home.headline}
-            </Heading>
-          </RevealFx>
-          <RevealFx translateY="8" delay={0.2} fillWidth horizontal="center" paddingBottom="32">
-            <Text wrap="balance" onBackground="neutral-weak" variant="heading-default-xl">
-              {home.subline}
-            </Text>
-          </RevealFx>
-          <RevealFx paddingTop="12" delay={0.4} horizontal="center" paddingLeft="12">
+
+      {/* HERO SECTION */}
+      <Column
+        fillWidth
+        horizontal="center"
+        gap="m"
+        paddingY="24"
+      >
+        <RevealFx
+          fillWidth
+          horizontal="center"
+          paddingBottom="24"
+        >
+          <Badge
+            background="brand-alpha-weak"
+            paddingX="12"
+            paddingY="4"
+            onBackground="neutral-strong"
+            textVariant="label-default-s"
+            arrow={false}
+          >
+            AI & Machine Learning • Full Stack Development
+          </Badge>
+        </RevealFx>
+
+        <RevealFx
+          translateY="4"
+          fillWidth
+          horizontal="center"
+          paddingBottom="16"
+        >
+          <Heading
+            wrap="balance"
+            variant="display-strong-l"
+          >
+            Building Intelligent
+            <br />
+            Solutions with AI & Full Stack
+          </Heading>
+        </RevealFx>
+
+        <RevealFx
+          translateY="8"
+          delay={0.2}
+          fillWidth
+          horizontal="center"
+          paddingBottom="24"
+        >
+          <Text
+            wrap="balance"
+            onBackground="neutral-weak"
+            variant="heading-default-xl"
+          >
+            I'm A. Chethan, a 2nd Year B.Tech AIML student
+            passionate about Artificial Intelligence,
+            Machine Learning, and modern web development.
+          </Text>
+        </RevealFx>
+
+        {/* ACTION BUTTONS */}
+        <RevealFx
+          paddingTop="8"
+          delay={0.4}
+          horizontal="center"
+        >
+          <Row
+            gap="12"
+            vertical="center"
+            horizontal="center"
+          >
             <Button
-              id="about"
-              data-border="rounded"
               href={about.path}
-              variant="secondary"
+              variant="primary"
               size="m"
-              weight="default"
               arrowIcon
             >
-              <Row gap="8" vertical="center" paddingRight="4">
-                {about.avatar.display && (
-                  <Avatar
-                    marginRight="8"
-                    style={{ marginLeft: "-0.75rem" }}
-                    src={person.avatar}
-                    size="m"
-                  />
-                )}
-                {about.title}
-              </Row>
+              About Me
             </Button>
-          </RevealFx>
-        </Column>
+
+            <Button
+              href="/work"
+              variant="secondary"
+              size="m"
+              arrowIcon
+            >
+              View Projects
+            </Button>
+          </Row>
+        </RevealFx>
+
+        {/* PROFILE */}
+        <RevealFx
+          paddingTop="24"
+          delay={0.5}
+          horizontal="center"
+        >
+          <Avatar
+            src={person.avatar}
+            size="xl"
+          />
+        </RevealFx>
       </Column>
-      <RevealFx translateY="16" delay={0.6}>
-        <Projects range={[1, 1]} />
-      </RevealFx>
-      {routes["/blog"] && (
-        <Column fillWidth gap="24" marginBottom="l">
-          <Row fillWidth paddingRight="64">
-            <Line maxWidth={48} />
-          </Row>
-          <Row fillWidth gap="24" marginTop="40" s={{ direction: "column" }}>
-            <Row flex={1} paddingLeft="l" paddingTop="24">
-              <Heading as="h2" variant="display-strong-xs" wrap="balance">
-                Latest from the blog
-              </Heading>
-            </Row>
-            <Row flex={3} paddingX="20">
-              <Posts range={[1, 2]} columns="2" />
-            </Row>
-          </Row>
-          <Row fillWidth paddingLeft="64" horizontal="end">
-            <Line maxWidth={48} />
-          </Row>
+
+      {/* SHORT INTRO */}
+      <RevealFx
+        delay={0.6}
+        fillWidth
+        horizontal="center"
+      >
+        <Column
+          maxWidth="s"
+          horizontal="center"
+          align="center"
+          gap="m"
+        >
+          <Heading variant="heading-strong-xl">
+            Exploring AI. Building Products.
+          </Heading>
+
+          <Text
+            wrap="balance"
+            onBackground="neutral-weak"
+            variant="body-default-l"
+          >
+            I build projects using Python, Machine Learning,
+            React, Next.js, and modern web technologies.
+            My goal is to become a strong Software Engineer
+            and build impactful AI solutions.
+          </Text>
         </Column>
-      )}
-      <Projects range={[2]} />
-      <Mailchimp />
+      </RevealFx>
     </Column>
   );
 }
