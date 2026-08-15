@@ -16,24 +16,24 @@ type Metadata = {
   summary: string;
   image?: string;
   images: string[];
-  tag?: string;
+  tag?: string | string[];
   team: Team[];
   link?: string;
 };
 
-import { notFound } from "next/navigation";
-
-function getMDXFiles(dir: string) {
+function getMDXFiles(dir: string): string[] {
   if (!fs.existsSync(dir)) {
-    notFound();
+    throw new Error(`MDX directory not found: ${dir}`);
   }
 
-  return fs.readdirSync(dir).filter((file) => path.extname(file) === ".mdx");
+  return fs
+    .readdirSync(dir)
+    .filter((file) => path.extname(file).toLowerCase() === ".mdx");
 }
 
 function readMDXFile(filePath: string) {
   if (!fs.existsSync(filePath)) {
-    notFound();
+    throw new Error(`MDX file not found: ${filePath}`);
   }
 
   const rawContent = fs.readFileSync(filePath, "utf-8");
@@ -42,22 +42,28 @@ function readMDXFile(filePath: string) {
   const metadata: Metadata = {
     title: data.title || "",
     subtitle: data.subtitle || "",
-    publishedAt: data.publishedAt,
+    publishedAt: data.publishedAt || "",
     summary: data.summary || "",
     image: data.image || "",
-    images: data.images || [],
-    tag: data.tag || [],
-    team: data.team || [],
+    images: Array.isArray(data.images) ? data.images : [],
+    tag: data.tag || "",
+    team: Array.isArray(data.team) ? data.team : [],
     link: data.link || "",
   };
 
-  return { metadata, content };
+  return {
+    metadata,
+    content,
+  };
 }
 
 function getMDXData(dir: string) {
   const mdxFiles = getMDXFiles(dir);
+
   return mdxFiles.map((file) => {
-    const { metadata, content } = readMDXFile(path.join(dir, file));
+    const filePath = path.join(dir, file);
+    const { metadata, content } = readMDXFile(filePath);
+
     const slug = path.basename(file, path.extname(file));
 
     return {
@@ -68,7 +74,10 @@ function getMDXData(dir: string) {
   });
 }
 
-export function getPosts(customPath = ["", "", "", ""]) {
+export function getPosts(
+  customPath: string[] = ["", "", "", ""]
+) {
   const postsDir = path.join(process.cwd(), ...customPath);
+
   return getMDXData(postsDir);
 }
